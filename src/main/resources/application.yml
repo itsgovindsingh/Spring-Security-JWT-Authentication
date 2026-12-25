@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: spring-security-jwt-authentication
+  datasource:
+    url: jdbc:h2:mem:authdb;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  h2:
+    console:
+      enabled: true
+
+app:
+  jwt:
+    # Development-only sample key. Replace with a securely generated Base64 secret
+    # supplied through an environment variable in real deployments.
+    secret: ${JWT_SECRET:VGhpcy1pcy1hLWRldi1vbmx5LXNlY3JldC1rZXktZm9yLWRlbW8tMjAyNi0xMjM0NTY3ODkw}
+    expiration-ms: 3600000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
